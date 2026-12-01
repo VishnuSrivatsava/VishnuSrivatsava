@@ -5,7 +5,7 @@
 Systems programmer. My merged patches fix real bugs in Microsoft's Q# compiler, CCExtractor, Neovim, Vim, curl
 and Tesseract: code that runs on billions of machines.
 
-## Open source, merged upstream
+## Open source
 
 | Project | Contribution | Outcome |
 |---|---|---|
@@ -17,6 +17,9 @@ and Tesseract: code that runs on billions of machines.
 | [curl/curl](https://github.com/curl/curl/commit/a4eed8c7) | RFC 7838 Alt-Svc percent-encoded protocol names never matched | **Merged, my commit on master** |
 | [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract/pull/4669) | Renderer failure exited with code 0 | **Merged** |
 | [faker-cxx](https://github.com/cieslarmichal/faker-cxx/pull/1035) | dataUri generator for SVG images, 100th contributor | **Merged** |
+
+**curl reset regression.** I investigated handle reuse from multi notify callbacks in
+[PR #24073](https://github.com/curl/curl/pull/24073). The [upstream fix](https://github.com/curl/curl/commit/cc4fb3a18fc0141515007849e14ecca1d1cf3139) references my PR.
 
 Also in review: [micropython](https://github.com/micropython/micropython/pull/19839) (FFI arity TypeError),
 and a [race condition analysis + deterministic reproducer](https://github.com/openssl/openssl/issues/33399#issuecomment-6587629226) on an OpenSSL issue.
@@ -57,7 +60,7 @@ WCA competitor since 2018 · **5 medals (2 gold)** · top 50 in India, 3x3 One-H
 
 ## Bug autopsies
 
-The full stories behind the merges above: trigger, root cause, fix.
+How these bugs surfaced, what caused them, and what changed upstream.
 
 **Microsoft Q# compiler.** Trigger: an operation selected by a static `if`, wrapped in a partial
 application, itself selected by another static `if`, passed as the callable argument of a higher order
@@ -74,10 +77,14 @@ character as a combining continuation, so the invalid byte was folded into the c
 backtracking engine crashed while the NFA engine did not. Fix: undecodable bytes terminate the
 cluster.
 
-**curl.** Trigger: an Alt-Svc header advertising HTTP/1.1. Root cause: RFC 7838 percent-encodes
+**curl Alt-Svc.** Trigger: an Alt-Svc header advertising HTTP/1.1. Root cause: RFC 7838 percent-encodes
 protocol tokens containing reserved characters, so HTTP/1.1 arrives as http%2F1.1, and curl
 compared the encoded token literally against decoded protocol names. Fix: percent-decode before
 the ALPN mapping.
+
+**curl handle reuse.** The API guard could silently skip `curl_easy_reset()` during a multi notify callback. The function returns `void`, so callers could reuse a handle
+with its old options still set. I verified that the reset clears those options when the completed
+handle is removed first. Upstream now requires removing the handle from the multi before reset.
 
 **Tesseract.** Trigger: a renderer failure such as a missing output configuration. Root cause:
 the failure path exited with code 0, so scripts and CI believed a render succeeded when it had
