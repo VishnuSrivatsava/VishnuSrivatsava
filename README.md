@@ -70,11 +70,15 @@ Android storage analyzer that bypasses MTP with a parallel C++17 scanner over AD
 desktop app and a React 19 UI. **93,239 files / 51 GB in 7.7 seconds** on a Galaxy S24 Ultra.
 Presented at IndiaFOSS 2026.
 
-<a href="https://youtu.be/ttsc6Xf6Xb4"><img src="https://raw.githubusercontent.com/VishnuSrivatsava/SocketSweep/main/assets/tree.png" alt="SocketSweep storage tree view (click for demo video)" width="560" /></a>
+<p align="center">
+  <a href="https://youtu.be/ttsc6Xf6Xb4"><img src="https://raw.githubusercontent.com/VishnuSrivatsava/SocketSweep/main/assets/tree.png" alt="SocketSweep storage tree view (click for demo video)" width="560" /></a>
+</p>
 
-[▶ Watch the demo](https://youtu.be/ttsc6Xf6Xb4) ·
-[![Stars](https://img.shields.io/github/stars/VishnuSrivatsava/SocketSweep?style=social&label=%E2%98%85%20stars)](https://github.com/VishnuSrivatsava/SocketSweep)
-[![Forks](https://img.shields.io/github/forks/VishnuSrivatsava/SocketSweep?style=social&label=forks)](https://github.com/VishnuSrivatsava/SocketSweep/network)
+<p align="center">
+  <a href="https://youtu.be/ttsc6Xf6Xb4"><img src="https://img.shields.io/badge/Watch_demo-FF0000?style=social&logo=youtube" alt="Watch demo" /></a>
+  <a href="https://github.com/VishnuSrivatsava/SocketSweep"><img src="https://img.shields.io/github/stars/VishnuSrivatsava/SocketSweep?style=social&label=%E2%98%85%20stars" alt="Stars" /></a>
+  <a href="https://github.com/VishnuSrivatsava/SocketSweep/network"><img src="https://img.shields.io/github/forks/VishnuSrivatsava/SocketSweep?style=social&label=forks" alt="Forks" /></a>
+</p>
 
 **Also built:** [TransPEG](https://github.com/VishnuSrivatsava/TransPEG) (PyQt + FFmpeg subtitle translation) ·
 [Video Grapher](https://github.com/VishnuSrivatsava/video-grapher) (WASM, extracts GIFs and waveforms in the browser)
