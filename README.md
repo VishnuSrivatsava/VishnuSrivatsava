@@ -3,7 +3,7 @@
 ## What I do
 
 Systems programmer working in C, C++ and Rust. My merged patches fix crashes and correctness bugs in
-Microsoft's Q# compiler, Vim, Neovim, curl, Tesseract and CCExtractor.
+Microsoft's Q# compiler, Vim, Neovim, curl, Tesseract and CCExtractor: code that runs on billions of machines.
 
 ## Open source
 
@@ -110,5 +110,5 @@ Runner-up, nu11byt3 CTF Convergence (VNRVJIET)
 ## Reach me
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://linkedin.com/in/vishnusrivatsava)
-[![X](https://img.shields.io/badge/@mathcuber21-000000?style=flat&logo=x&logoColor=white)](https://x.com/mathcuber21)
+[![X](https://img.shields.io/badge/X-1D9BF0?style=flat&logo=x&logoColor=white)](https://x.com/mathcuber21)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:vishnusrivatsava@gmail.com)
